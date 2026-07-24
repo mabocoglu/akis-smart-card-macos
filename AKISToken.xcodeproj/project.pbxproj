@@ -1,0 +1,511 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		25EE9A74645722AF91ECA5A2 /* AKISError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6295577919A33647CE49ED96 /* AKISError.swift */; };
+		435C12839E1767F3C7D77905 /* libakisp11.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1A27B8EE42250C3B898E8C7D /* libakisp11.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		4A32C0E01C19D19F7D2242D5 /* AKISToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4ADA9C2E96B92647FD83FE /* AKISToken.swift */; };
+		5EF70D2E353AE6149C5ABA78 /* PKCS11Bridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 8B4B543C0CA42BDAC0D7E12B /* PKCS11Bridge.m */; };
+		73A42BFAA6E551C57E2E45D3 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7524B44E64FAD5E0F61B60C9 /* MainView.swift */; };
+		8105B3EDAAB453DFFA5B55B5 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E9106DF5D401789F23A173 /* main.swift */; };
+		87BF313D48F9FA6C96D36FBE /* AKISCardDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8305C45408BF86A57217993E /* AKISCardDriver.swift */; };
+		956B88CA82B085327EE22A7F /* AKISTokenSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F92185191CD47654455F511 /* AKISTokenSession.swift */; };
+		9EF7443E035E900EED29EF89 /* AKISTokenDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B1376A7A6FFD14FFDE4E1D /* AKISTokenDriver.swift */; };
+		ABA2DDCCFD4BF4A4B811EE18 /* PKCS11Bridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 8B4B543C0CA42BDAC0D7E12B /* PKCS11Bridge.m */; };
+		C46DDA54AE1440B8676ABC40 /* AKISToken.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 64CC5F7201D6220B5FC43C30 /* AKISToken.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		E5402DAA1B3870BCA406B60C /* AKISAPDUCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633D736F8B87D6C71DC2C281 /* AKISAPDUCommands.swift */; };
+		E6244BF1904691C4479DAADD /* AKISConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D68950AE2ED8F5D716F6B2 /* AKISConstants.swift */; };
+		EA9D052F28CA5FF1BA289B1A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA986EADB7DD339056164540 /* AppDelegate.swift */; };
+		F170255BDC5BC467C13C02BE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69619CEB5085F48BEBCD478D /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0C78D7CC72165668F541476A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44ADE301DEEBBE9E479BD436 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C435AAFFC5198F7FC5856A56;
+			remoteInfo = AKISToken;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6EC2A44FF792D4E57BB0A5B5 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				435C12839E1767F3C7D77905 /* libakisp11.dylib in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB4C736E82C908A25C3E5F20 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C46DDA54AE1440B8676ABC40 /* AKISToken.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		108A2F234EB53E0DE4DA987B /* pkcs11_types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pkcs11_types.h; sourceTree = "<group>"; };
+		1A27B8EE42250C3B898E8C7D /* libakisp11.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libakisp11.dylib; sourceTree = "<group>"; };
+		29D68950AE2ED8F5D716F6B2 /* AKISConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISConstants.swift; sourceTree = "<group>"; };
+		2F92185191CD47654455F511 /* AKISTokenSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISTokenSession.swift; sourceTree = "<group>"; };
+		4B4ADA9C2E96B92647FD83FE /* AKISToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISToken.swift; sourceTree = "<group>"; };
+		5BB9D226EA04D09A3E27A0A3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6295577919A33647CE49ED96 /* AKISError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISError.swift; sourceTree = "<group>"; };
+		633D736F8B87D6C71DC2C281 /* AKISAPDUCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISAPDUCommands.swift; sourceTree = "<group>"; };
+		64CC5F7201D6220B5FC43C30 /* AKISToken.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AKISToken.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		69619CEB5085F48BEBCD478D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		69821923A63A62CFD2C40A86 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7524B44E64FAD5E0F61B60C9 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		81895C6BDED3532B03823EC6 /* AKISTokenApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AKISTokenApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8305C45408BF86A57217993E /* AKISCardDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISCardDriver.swift; sourceTree = "<group>"; };
+		8B4B543C0CA42BDAC0D7E12B /* PKCS11Bridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PKCS11Bridge.m; sourceTree = "<group>"; };
+		9C75339AA4FD4B298E8BC248 /* PKCS11Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PKCS11Bridge.h; sourceTree = "<group>"; };
+		A2ECD0BF05259E80204929F2 /* AKISToken-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "AKISToken-Bridging-Header.h"; sourceTree = "<group>"; };
+		B1B1376A7A6FFD14FFDE4E1D /* AKISTokenDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AKISTokenDriver.swift; sourceTree = "<group>"; };
+		BC133EC4E463DE221B6828B0 /* AKISTokenApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AKISTokenApp.entitlements; sourceTree = "<group>"; };
+		C2C8B4449909D18B5C9EBC4E /* AKISTokenApp-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "AKISTokenApp-Bridging-Header.h"; sourceTree = "<group>"; };
+		C4E9106DF5D401789F23A173 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		FA986EADB7DD339056164540 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09BEB5AF585805BF2CCFF4E8 = {
+			isa = PBXGroup;
+			children = (
+				247C055666E854120B0BD2BD /* AKISTokenApp */,
+				599BFB152611A5F1E68CFBD5 /* AKISTokenExtension */,
+				853F847023444335B0CD7813 /* lib */,
+				BB0D2EFF9CD66678A2B4749F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		247C055666E854120B0BD2BD /* AKISTokenApp */ = {
+			isa = PBXGroup;
+			children = (
+				C2C8B4449909D18B5C9EBC4E /* AKISTokenApp-Bridging-Header.h */,
+				BC133EC4E463DE221B6828B0 /* AKISTokenApp.entitlements */,
+				FA986EADB7DD339056164540 /* AppDelegate.swift */,
+				69619CEB5085F48BEBCD478D /* Assets.xcassets */,
+				5BB9D226EA04D09A3E27A0A3 /* Info.plist */,
+				C4E9106DF5D401789F23A173 /* main.swift */,
+				7524B44E64FAD5E0F61B60C9 /* MainView.swift */,
+			);
+			path = AKISTokenApp;
+			sourceTree = "<group>";
+		};
+		599BFB152611A5F1E68CFBD5 /* AKISTokenExtension */ = {
+			isa = PBXGroup;
+			children = (
+				A2ECD0BF05259E80204929F2 /* AKISToken-Bridging-Header.h */,
+				4B4ADA9C2E96B92647FD83FE /* AKISToken.swift */,
+				B1B1376A7A6FFD14FFDE4E1D /* AKISTokenDriver.swift */,
+				2F92185191CD47654455F511 /* AKISTokenSession.swift */,
+				69821923A63A62CFD2C40A86 /* Info.plist */,
+				108A2F234EB53E0DE4DA987B /* pkcs11_types.h */,
+				9C75339AA4FD4B298E8BC248 /* PKCS11Bridge.h */,
+				8B4B543C0CA42BDAC0D7E12B /* PKCS11Bridge.m */,
+				8F1A6E9A054142133B6F03A0 /* APDU */,
+			);
+			path = AKISTokenExtension;
+			sourceTree = "<group>";
+		};
+		853F847023444335B0CD7813 /* lib */ = {
+			isa = PBXGroup;
+			children = (
+				1A27B8EE42250C3B898E8C7D /* libakisp11.dylib */,
+			);
+			name = lib;
+			path = ../../../usr/local/lib;
+			sourceTree = "<group>";
+		};
+		8F1A6E9A054142133B6F03A0 /* APDU */ = {
+			isa = PBXGroup;
+			children = (
+				633D736F8B87D6C71DC2C281 /* AKISAPDUCommands.swift */,
+				8305C45408BF86A57217993E /* AKISCardDriver.swift */,
+				29D68950AE2ED8F5D716F6B2 /* AKISConstants.swift */,
+				6295577919A33647CE49ED96 /* AKISError.swift */,
+			);
+			path = APDU;
+			sourceTree = "<group>";
+		};
+		BB0D2EFF9CD66678A2B4749F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				64CC5F7201D6220B5FC43C30 /* AKISToken.appex */,
+				81895C6BDED3532B03823EC6 /* AKISTokenApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		305D027AB6CC22464FC0A4E8 /* AKISTokenApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 968C4998351F2D2E560C1340 /* Build configuration list for PBXNativeTarget "AKISTokenApp" */;
+			buildPhases = (
+				04F111B7130C10D3A5811CCB /* Sources */,
+				C92C6A207CCC9278BB9B3D44 /* Resources */,
+				DB4C736E82C908A25C3E5F20 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4342A14EC0A6EB13375B275A /* PBXTargetDependency */,
+			);
+			name = AKISTokenApp;
+			packageProductDependencies = (
+			);
+			productName = AKISTokenApp;
+			productReference = 81895C6BDED3532B03823EC6 /* AKISTokenApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C435AAFFC5198F7FC5856A56 /* AKISToken */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 62D7E6128F25C3A9CD91A5BD /* Build configuration list for PBXNativeTarget "AKISToken" */;
+			buildPhases = (
+				C67942F0D8A79FA761420065 /* Sources */,
+				6EC2A44FF792D4E57BB0A5B5 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AKISToken;
+			packageProductDependencies = (
+			);
+			productName = AKISToken;
+			productReference = 64CC5F7201D6220B5FC43C30 /* AKISToken.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		44ADE301DEEBBE9E479BD436 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 4BDF0B96ADB62F5DA382855B /* Build configuration list for PBXProject "AKISToken" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 09BEB5AF585805BF2CCFF4E8;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C435AAFFC5198F7FC5856A56 /* AKISToken */,
+				305D027AB6CC22464FC0A4E8 /* AKISTokenApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C92C6A207CCC9278BB9B3D44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F170255BDC5BC467C13C02BE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04F111B7130C10D3A5811CCB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA9D052F28CA5FF1BA289B1A /* AppDelegate.swift in Sources */,
+				73A42BFAA6E551C57E2E45D3 /* MainView.swift in Sources */,
+				5EF70D2E353AE6149C5ABA78 /* PKCS11Bridge.m in Sources */,
+				8105B3EDAAB453DFFA5B55B5 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C67942F0D8A79FA761420065 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5402DAA1B3870BCA406B60C /* AKISAPDUCommands.swift in Sources */,
+				87BF313D48F9FA6C96D36FBE /* AKISCardDriver.swift in Sources */,
+				E6244BF1904691C4479DAADD /* AKISConstants.swift in Sources */,
+				25EE9A74645722AF91ECA5A2 /* AKISError.swift in Sources */,
+				4A32C0E01C19D19F7D2242D5 /* AKISToken.swift in Sources */,
+				9EF7443E035E900EED29EF89 /* AKISTokenDriver.swift in Sources */,
+				956B88CA82B085327EE22A7F /* AKISTokenSession.swift in Sources */,
+				ABA2DDCCFD4BF4A4B811EE18 /* PKCS11Bridge.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4342A14EC0A6EB13375B275A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C435AAFFC5198F7FC5856A56 /* AKISToken */;
+			targetProxy = 0C78D7CC72165668F541476A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2A094187466C4BBD6E576C7D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		90E07E2AF8E3201AE5E8DE4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AKISTokenApp/AKISTokenApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = AKISTokenApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mabocoglu.akis.token.AKISTokenApp;
+				PRODUCT_NAME = AKISTokenApp;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "AKISTokenApp/AKISTokenApp-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		C690BB2D47BA0D0D1E4C8819 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AKISTokenApp/AKISTokenApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = AKISTokenApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mabocoglu.akis.token.AKISTokenApp;
+				PRODUCT_NAME = AKISTokenApp;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "AKISTokenApp/AKISTokenApp-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		D5996CA427C976653C5157B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = AKISTokenExtension/AKISToken.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = AKISTokenExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mabocoglu.akis.token.AKISTokenApp.AKISToken;
+				PRODUCT_NAME = AKISToken;
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "AKISTokenExtension/AKISToken-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		E43ECE59504F7E36AAA0BE08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FC1ECC387DF056E257F25129 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = AKISTokenExtension/AKISToken.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = AKISTokenExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mabocoglu.akis.token.AKISTokenApp.AKISToken;
+				PRODUCT_NAME = AKISToken;
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "AKISTokenExtension/AKISToken-Bridging-Header.h";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4BDF0B96ADB62F5DA382855B /* Build configuration list for PBXProject "AKISToken" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A094187466C4BBD6E576C7D /* Debug */,
+				E43ECE59504F7E36AAA0BE08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		62D7E6128F25C3A9CD91A5BD /* Build configuration list for PBXNativeTarget "AKISToken" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D5996CA427C976653C5157B7 /* Debug */,
+				FC1ECC387DF056E257F25129 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		968C4998351F2D2E560C1340 /* Build configuration list for PBXNativeTarget "AKISTokenApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90E07E2AF8E3201AE5E8DE4A /* Debug */,
+				C690BB2D47BA0D0D1E4C8819 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 44ADE301DEEBBE9E479BD436 /* Project object */;
+}

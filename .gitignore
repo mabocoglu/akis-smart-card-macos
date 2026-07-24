@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Generated Xcode projects and user-specific state
+*.xcuserstate
+*.xcscmblueprint
+AKISToken.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+.claude/
+
+# Build products and signed binaries
+.build/
+build/
+DerivedData/
+*.app/
+*.appex/
+*.xcarchive/
+*.dSYM/
+*.dylib
+*.framework/
+
+# Signing and provisioning material
+*.cer
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Local logs and card-specific captures
+*.log
+screenshot.png
+
+# Unrelated local SDK material
+ma3api-java-signature/

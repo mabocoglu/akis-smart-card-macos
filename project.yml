@@ -1,0 +1,76 @@
+name: AKISToken
+options:
+  bundleIdPrefix: com.mabocoglu.akis.token
+  deploymentTarget:
+    macOS: "11.0"
+  xcodeVersion: "16.0"
+
+settings:
+  MACOSX_DEPLOYMENT_TARGET: "11.0"
+  ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  AKISTokenApp:
+    type: application
+    platform: macOS
+    sources:
+      - AKISTokenApp
+      - path: AKISTokenExtension/PKCS11Bridge.m
+    info:
+      path: AKISTokenApp/Info.plist
+      properties:
+        CFBundleIdentifier: com.mabocoglu.akis.token.AKISTokenApp
+        CFBundleName: AKISTokenApp
+        CFBundleDisplayName: AKIS Token
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "11.0"
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+    settings:
+      PRODUCT_NAME: AKISTokenApp
+      PRODUCT_BUNDLE_IDENTIFIER: com.mabocoglu.akis.token.AKISTokenApp
+      INFOPLIST_FILE: AKISTokenApp/Info.plist
+      CODE_SIGN_ENTITLEMENTS: AKISTokenApp/AKISTokenApp.entitlements
+      ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: YES
+      SWIFT_OBJC_BRIDGING_HEADER: AKISTokenApp/AKISTokenApp-Bridging-Header.h
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: AKISToken
+        embed: true
+        codeSign: true
+
+  AKISToken:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: AKISTokenExtension
+        excludes:
+          - "*.entitlements"
+      # The token extension is sandboxed, so it must load the PKCS#11 module
+      # from its signed bundle rather than from /usr/local/lib at runtime.
+      - path: /usr/local/lib/libakisp11.dylib
+        buildPhase:
+          copyFiles:
+            destination: frameworks
+        attributes:
+          - CodeSignOnCopy
+    settings:
+      PRODUCT_NAME: AKISToken
+      PRODUCT_BUNDLE_IDENTIFIER: com.mabocoglu.akis.token.AKISTokenApp.AKISToken
+      INFOPLIST_FILE: AKISTokenExtension/Info.plist
+      CODE_SIGN_ENTITLEMENTS: AKISTokenExtension/AKISToken.entitlements
+      # Bridging header for PKCS#11 ObjC bridge
+      SWIFT_OBJC_BRIDGING_HEADER: AKISTokenExtension/AKISToken-Bridging-Header.h
+      # Allow loading libakisp11.dylib
+      LD_RUNPATH_SEARCH_PATHS:
+        - "@executable_path/../Frameworks"
+        - "@loader_path/../Frameworks"
+      # ObjC/Swift interop
+      CLANG_ENABLE_MODULES: YES
+      DEFINES_MODULE: YES
+      SKIP_INSTALL: NO
+      # Disable bitcode (not needed for macOS)
+      ENABLE_BITCODE: NO
+      # Allow Objective-C sources
+      CLANG_ENABLE_OBJC_ARC: YES

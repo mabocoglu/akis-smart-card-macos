@@ -1,91 +1,97 @@
-# AKIS Smart Card for macOS
+# macOS için AKIS Smart Card
 
-AKIS Smart Card, AKIS akilli kartlarini macOS'in yerlesik akilli kart altyapisina baglayan acik kaynakli bir Apple CryptoTokenKit surucusudur. Karttaki sertifikalar macOS uygulamalarina sunulur; Cisco Secure Client ile sertifika tabanli VPN kimlik dogrulamasini destekler.
+AKIS Smart Card, AKIS akıllı kartlarını macOS'in yerleşik akıllı kart altyapısına bağlayan açık kaynaklı bir Apple CryptoTokenKit sürücüsüdür. Karttaki sertifikaları macOS uygulamalarına sunar ve Cisco Secure Client ile sertifika tabanlı VPN kimlik doğrulamasını destekler.
 
-## Hakkinda Ekrani
+## Ekran Görüntüleri
 
-![AKIS Smart Card Hakkinda penceresi](screenshots/2026-07-25_01-13-43.png)
+### Hakkında
 
-## Ozellikler
+![AKIS Smart Card Hakkında penceresi](screenshots/2026-07-25_01-13-43.png)
 
-- Apple CryptoTokenKit (`com.apple.ctk-tokens`) uzantisi ile yerel macOS entegrasyonu.
-- AKIS kartindaki sertifika ve genel kart bilgilerinin goruntulenmesi.
-- Kart PIN'inin macOS guvenlik istemi ile alinmasi; PIN depolanmaz.
-- Ozel anahtarin karttan disari cikmadan imza islemlerinde kullanilmasi.
-- Cisco Secure Client'ta istemci sertifikasi ile VPN baglantisi.
-- Safari ve CryptoTokenKit kullanan diger macOS uygulamalariyla sertifika tabanli kimlik dogrulama.
-- AKIS PKCS#11 kutuphanesinin imzali uygulama uzantisina gomulmesi.
-- Kart takma/cikarma algilama, token seri numarasi ve sertifika ozetlerinin arayuzde gosterilmesi.
+### Cisco Secure Client PIN İstemi
 
-## Nasil Calisir?
+![Cisco Secure Client kart PIN istemi](screenshots/pin_ekrani.png)
+
+## Özellikler
+
+- Apple CryptoTokenKit (`com.apple.ctk-tokens`) uzantısı ile yerel macOS entegrasyonu.
+- AKIS kartındaki sertifika ve genel kart bilgilerinin görüntülenmesi.
+- Kart PIN'inin macOS güvenlik istemiyle alınması; PIN depolanmaz.
+- Özel anahtarın karttan dışarı çıkmadan imza işlemlerinde kullanılması.
+- Cisco Secure Client'ta istemci sertifikası ile VPN bağlantısı.
+- Safari ve CryptoTokenKit kullanan diğer macOS uygulamalarıyla sertifika tabanlı kimlik doğrulama.
+- AKIS PKCS#11 kütüphanesinin imzalı uygulama uzantısına gömülmesi.
+- Kart takma/çıkarma algılama, token seri numarası ve sertifika özetlerinin arayüzde gösterilmesi.
+
+## Nasıl Çalışır?
 
 ```text
-AKIS karti
+AKIS kartı
     |
 PC/SC smart-card okuyucu
     |
-AKIS PKCS#11 kutuphanesi (libakisp11.dylib)
+AKIS PKCS#11 kütüphanesi (libakisp11.dylib)
     |
-AKIS Smart Card CryptoTokenKit uzantisi
+AKIS Smart Card CryptoTokenKit uzantısı
     |
 macOS Keychain / Cisco Secure Client / Safari
 ```
 
-Uzanti, AKIS'in PKCS#11 modulunu kullanarak karttan sertifikalari okur ve macOS CryptoTokenKit API'sine sunar. Cisco Secure Client sertifikayi secip karttan imza istediginde macOS PIN istemini gosterir; imza kartta uretilir.
+Uzantı, AKIS'in PKCS#11 modülünü kullanarak karttan sertifikaları okur ve macOS CryptoTokenKit API'sine sunar. Cisco Secure Client sertifikayı seçip karttan imza istediğinde macOS PIN istemini gösterir; imza kartta üretilir.
 
 ## Cisco Secure Client ile VPN
 
-VPN profili istemci sertifikasi ile kimlik dogrulamayi desteklemelidir.
+VPN profili istemci sertifikası ile kimlik doğrulamayı desteklemelidir.
 
-1. AKIS kartini okuyucuya takin.
-2. AKIS Smart Card'in kart durumunu `Kart hazir` olarak gosterdigini kontrol edin.
-3. Cisco Secure Client'ta VPN profiline baglanin.
-4. Cisco AKIS sertifikasini sectiginde macOS kart PIN'ini ister.
-5. Dogru PIN sonrasinda imza kartta uretilir ve VPN kimlik dogrulamasi tamamlanir.
+1. AKIS kartını okuyucuya takın.
+2. AKIS Smart Card'ın kart durumunu `Kart hazır` olarak gösterdiğini kontrol edin.
+3. Cisco Secure Client'ta VPN profiline bağlanın.
+4. Cisco AKIS sertifikasını seçtiğinde macOS kart PIN'ini ister.
+5. Doğru PIN sonrasında imza kartta üretilir ve VPN kimlik doğrulaması tamamlanır.
 
-PIN uygulama tarafinda saklanmaz. Ozel anahtar da karttan disari aktarilmaz.
+PIN uygulama tarafında saklanmaz. Özel anahtar da karttan dışarı aktarılmaz.
 
 ## Sistem Gereksinimleri
 
-- macOS 11 veya sonrasi.
-- AKIS akilli kart.
-- macOS tarafindan taninan bir smart-card okuyucu.
-- Okuyucu yerel CCID destegi sunmuyorsa ureticisinin macOS surucusu.
-- VPN kullanimi icin Cisco Secure Client ve sertifika tabanli kimlik dogrulamayi destekleyen bir VPN profili.
+- macOS 11 veya sonrası.
+- AKIS akıllı kartı.
+- macOS tarafından tanınan bir smart-card okuyucu.
+- Okuyucu yerel CCID desteği sunmuyorsa üreticisinin macOS sürücüsü.
+- VPN kullanımı için Cisco Secure Client ve sertifika tabanlı kimlik doğrulamayı destekleyen bir VPN profili.
 
-Son kullanici icin OpenSC, Xcode veya ayri bir CryptoTokenKit surucusu gerekmez. AKIS PKCS#11 kutuphanesi, uygulamanin imzali uzantisinda paketlenir; bu nedenle uygulama kurulduktan sonra `libakisp11.dylib` dosyasinin ayrica `/usr/local/lib` altina kurulmasi gerekmez.
+Son kullanıcı için OpenSC, Xcode veya ayrı bir CryptoTokenKit sürücüsü gerekmez. AKIS PKCS#11 kütüphanesi, uygulamanın imzalı uzantısında paketlenir; bu nedenle uygulama kurulduktan sonra `libakisp11.dylib` dosyasının ayrıca `/usr/local/lib` altına kurulması gerekmez.
 
-## Kurulum ve Dogrulama
+## Kurulum ve Doğrulama
 
-1. Imzali `AKISTokenApp.app` paketini `/Applications` altina koyun.
-2. Uygulamayi bir kez acin.
-3. AKIS kartini takin veya cikarip yeniden takin.
-4. Uygulamada `Kart hazir` durumunu ve sertifika bilgisini kontrol edin.
+1. İmzalı `AKISTokenApp.app` paketini `/Applications` altına koyun.
+2. Uygulamayı bir kez açın.
+3. AKIS kartını takın veya çıkarıp yeniden takın.
+4. Uygulamada `Kart hazır` durumunu ve sertifika bilgisini kontrol edin.
 
-Terminalden token kaydini kontrol etmek icin:
+Terminalden token kaydını kontrol etmek için:
 
 ```bash
 security list-smartcards
 pluginkit -m -v -p com.apple.ctk-tokens
 ```
 
-AKIS uzantisinin gunlukleri icin:
+AKIS uzantısının günlükleri için:
 
 ```bash
 /usr/bin/log show --last 10m --style compact \
   --predicate 'subsystem == "com.mabocoglu.akis.token"'
 ```
 
-## Gelistirme
+## Geliştirme
 
-Bu proje XcodeGen ile uretilir. Derleme asamasinda AKIS PKCS#11 modulu `/usr/local/lib/libakisp11.dylib` yolunda bulunmalidir; derleme bu dosyayi uygulama uzantisina kopyalar ve imzalar.
+Bu proje XcodeGen ile üretilir. Derleme aşamasında AKIS PKCS#11 modülü `/usr/local/lib/libakisp11.dylib` yolunda bulunmalıdır; derleme bu dosyayı uygulama uzantısına kopyalar ve imzalar.
 
 Gerekenler:
 
 - Xcode
 - XcodeGen
-- Gecerli bir Apple Development imzalama kimligi
-- AKIS PKCS#11 kutuphanesi (`libakisp11.dylib`)
+- Geçerli bir Apple Development imzalama kimliği
+- AKIS PKCS#11 kütüphanesi (`libakisp11.dylib`)
 
 Yerel derleme:
 
@@ -95,34 +101,34 @@ CODE_SIGN_IDENTITY="Apple Development: Your Name (TEAM_SUFFIX)" \
 zsh build-local.sh
 ```
 
-`build-local.sh`, projeyi uretir, uygulamayi derler, imzayi dogrular ve CryptoTokenKit uzantisini PlugInKit ile kaydeder.
+`build-local.sh`, projeyi üretir, uygulamayı derler, imzayı doğrular ve CryptoTokenKit uzantısını PlugInKit ile kaydeder.
 
 ## Kaynak Deposu
 
-GitHub deposu yalnizca kaynak kodu, imzasiz uygulama simgeleri, dokumantasyon ve kart verisi icermeyen ekran goruntulerini icermelidir. `.gitignore` su ogeleri disarida birakir:
+GitHub deposu yalnızca kaynak kodu, imzasız uygulama simgeleri, dokümantasyon ve kart verisi içermeyen ekran görüntülerini içermelidir. `.gitignore` şu öğeleri dışarıda bırakır:
 
-- Imzali `.app` ve `.appex` paketleri.
-- AKIS PKCS#11 ikili kutuphanesi ve diger derleme ciktlari.
-- Apple sertifikalari, provisioning dosyalari ve anahtarlar.
-- Kisiye veya karta ait yerel gunlukler ve ekran goruntuleri.
-- Xcode kullanici verileri.
+- İmzalı `.app` ve `.appex` paketleri.
+- AKIS PKCS#11 ikili kütüphanesi ve diğer derleme çıktıları.
+- Apple sertifikaları, provisioning dosyaları ve anahtarlar.
+- Kişiye veya karta ait yerel günlükler ve ekran görüntüleri.
+- Xcode kullanıcı verileri.
 
-## Proje Yapisi
+## Proje Yapısı
 
-- `AKISTokenApp/`: Kart durumunu gosteren macOS uygulamasi ve Hakkinda penceresi.
-- `AKISTokenExtension/`: Apple CryptoTokenKit token uzantisi.
-- `AKISTokenExtension/PKCS11Bridge.m`: AKIS PKCS#11 modulunun Objective-C koprusu.
-- `project.yml`: XcodeGen proje tanimi ve imzali kutuphane paketleme ayarlari.
-- `screenshots/`: Kart verisi icermeyen uygulama ekran goruntuleri.
+- `AKISTokenApp/`: Kart durumunu gösteren macOS uygulaması ve Hakkında penceresi.
+- `AKISTokenExtension/`: Apple CryptoTokenKit token uzantısı.
+- `AKISTokenExtension/PKCS11Bridge.m`: AKIS PKCS#11 modülünün Objective-C köprüsü.
+- `project.yml`: XcodeGen proje tanımı ve imzalı kütüphane paketleme ayarları.
+- `screenshots/`: Kart verisi içermeyen uygulama ekran görüntüleri.
 
-## Hakkinda
+## Hakkında
 
-Gelistrici: **Abdulhamit Maboçoğlu**
+Geliştirici: **Abdulhamit Maboçoğlu**
 
-Bu proje bagimsiz bir calismadir. Apple, Cisco Secure Client ve AKIS/TUBITAK adlari ilgili sahiplerinin ticari markalari olabilir; bu proje bu kuruluslar tarafindan resmi olarak desteklendigi veya onaylandigi anlamina gelmez.
+Bu proje bağımsız bir çalışmadır. Apple, Cisco Secure Client ve AKIS/TÜBİTAK adları ilgili sahiplerinin ticari markaları olabilir; bu proje bu kuruluşlar tarafından resmî olarak desteklendiği veya onaylandığı anlamına gelmez.
 
 ## Lisans
 
-Bu projenin kaynak kodu [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`) altinda lisanslanmistir.
+Bu projenin kaynak kodu [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`) altında lisanslanmıştır.
 
-AKIS PKCS#11 kutuphanesi (`libakisp11.dylib`) bu projenin kaynak kodunun parcasi degildir. Kutuphanenin dagitimi ve kullanimi, ilgili saglayicinin lisans kosullarina tabidir.
+AKIS PKCS#11 kütüphanesi (`libakisp11.dylib`) bu projenin kaynak kodunun parçası değildir. Kütüphanenin dağıtımı ve kullanımı, ilgili sağlayıcının lisans koşullarına tabidir.

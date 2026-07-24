@@ -6,8 +6,13 @@ options:
   xcodeVersion: "16.0"
 
 settings:
-  MACOSX_DEPLOYMENT_TARGET: "11.0"
-  ENABLE_HARDENED_RUNTIME: YES
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "11.0"
+    ENABLE_HARDENED_RUNTIME: YES
+  configs:
+    Release:
+      # Distribution builds must not receive Xcode's development entitlement.
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
 
 targets:
   AKISTokenApp:

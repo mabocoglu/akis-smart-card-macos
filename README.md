@@ -4,6 +4,14 @@ AKIS Smart Card, AKIS akıllı kartlarını macOS'in yerleşik akıllı kart alt
 
 ## Ekran Görüntüleri
 
+### Sürücü Hazır
+
+![AKIS Smart Card token sürücüsü hazır durumu](screenshots/2026-07-25_01-13-26.png)
+
+### Paketlenmiş PKCS#11 Kütüphanesi
+
+![AKIS Smart Card paketlenmiş PKCS#11 kütüphanesi](screenshots/2026-07-25_01-13-35.png)
+
 ### Hakkında
 
 ![AKIS Smart Card Hakkında penceresi](screenshots/2026-07-25_01-13-43.png)

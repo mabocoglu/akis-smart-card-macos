@@ -75,7 +75,7 @@ Son kullanıcı için OpenSC, Xcode veya ayrı bir CryptoTokenKit sürücüsü g
 
 ## Kurulum ve Doğrulama
 
-1. İmzalı `AKISTokenApp.app` paketini `/Applications` altına koyun.
+1. İmzalı `AKIS Smart Card.app` paketini `/Applications` altına koyun.
 2. Uygulamayı bir kez açın.
 3. AKIS kartını takın veya çıkarıp yeniden takın.
 4. Uygulamada `Kart hazır` durumunu ve sertifika bilgisini kontrol edin.
@@ -86,6 +86,24 @@ Terminalden token kaydını kontrol etmek için:
 security list-smartcards
 pluginkit -m -v -p com.apple.ctk-tokens
 ```
+
+## Kaldırma
+
+CryptoTokenKit uzantısı macOS'un `ctkd` işlemi içinde çalışır. Bu nedenle uygulamayı doğrudan Çöp Kutusu'na taşımaya çalışmak, uzantı kullanımda olduğu sürece engellenebilir.
+
+1. Cisco Secure Client bağlantısını kesin ve AKIS kartını çıkarın.
+2. Terminalde aşağıdaki komutları çalıştırın:
+
+```bash
+pluginkit -r "/Applications/AKIS Smart Card.app/Contents/PlugIns/AKISToken.appex"
+killall -u "$UID" ctkd
+```
+
+3. `AKIS Smart Card.app` uygulamasını `/Applications` klasöründen Çöp Kutusu'na taşıyın.
+4. Eski yerel derlemelerde uygulama adı `AKISTokenApp.app` ise ilk komuttaki uygulama yolunu buna göre değiştirin.
+5. Uygulama hâlâ silinemiyorsa macOS oturumunu kapatıp yeniden açın ve tekrar deneyin.
+
+Bu işlem yalnız mevcut kullanıcı için AKIS CryptoTokenKit uzantısının kaydını kaldırır. Yönetici parolası veya `sudo` gerekmez.
 
 AKIS uzantısının günlükleri için:
 
@@ -117,12 +135,12 @@ zsh build-local.sh
 
 ## Kaynak Deposu
 
-GitHub deposu yalnızca kaynak kodu, imzasız uygulama simgeleri, dokümantasyon ve kart verisi içermeyen ekran görüntülerini içermelidir. `.gitignore` şu öğeleri dışarıda bırakır:
+GitHub deposu yalnızca kaynak kodu, imzasız uygulama simgeleri, dokümantasyon ve paylaşılması onaylanmış ekran görüntülerini içermelidir. `.gitignore` şu öğeleri dışarıda bırakır:
 
 - İmzalı `.app` ve `.appex` paketleri.
 - AKIS PKCS#11 ikili kütüphanesi ve diğer derleme çıktıları.
 - Apple sertifikaları, provisioning dosyaları ve anahtarlar.
-- Kişiye veya karta ait yerel günlükler ve ekran görüntüleri.
+- Paylaşılması onaylanmamış kişisel veya karta ait yerel günlükler ve ekran görüntüleri.
 - Xcode kullanıcı verileri.
 
 ## Proje Yapısı
@@ -131,7 +149,7 @@ GitHub deposu yalnızca kaynak kodu, imzasız uygulama simgeleri, dokümantasyon
 - `AKISTokenExtension/`: Apple CryptoTokenKit token uzantısı.
 - `AKISTokenExtension/PKCS11Bridge.m`: AKIS PKCS#11 modülünün Objective-C köprüsü.
 - `project.yml`: XcodeGen proje tanımı ve imzalı kütüphane paketleme ayarları.
-- `screenshots/`: Kart verisi içermeyen uygulama ekran görüntüleri.
+- `screenshots/`: Paylaşılması onaylanmış uygulama ekran görüntüleri.
 
 ## Hakkında
 
